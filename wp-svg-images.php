@@ -4,7 +4,7 @@ Plugin Name: WP SVG images
 Plugin URI: http://kubiq.sk
 Description: Full SVG Media support in WordPress
 Author: KubiQ
-Version: 1.1
+Version: 1.2
 Author URI: http://kubiq.sk
 */
 
@@ -12,6 +12,24 @@ class WPSVG{
 	function __construct() {
 		add_action( 'admin_init', array( $this, 'add_svg_support' ) );
 		add_filter( 'wp_check_filetype_and_ext', array( $this, 'wp_check_filetype_and_ext' ), 100, 4 );
+		add_filter( 'wp_get_attachment_image_src', array( $this, 'wp_get_attachment_image_src' ), 90 );
+	}
+
+	function wp_get_attachment_image_src( $image ){
+		$extension = explode( ".", $image[0] );
+		$extension = array_pop( $extension );
+		if( $extension == "svg" ){
+			$xml = simplexml_load_file( $image[0] );
+			$attr = $xml->attributes();
+			if( ! isset( $attr->width ) || ! isset( $attr->height ) ){
+				$sizes = explode( " ", $attr->viewBox );
+				$attr->width = $sizes[2];
+				$attr->height = $sizes[3];
+			}
+			$image[1] = $attr->width;
+			$image[2] = $attr->height;
+		}
+		return $image;
 	}
 
 	function wp_check_filetype_and_ext( $filetype_ext_data, $file, $filename, $mimes ){
