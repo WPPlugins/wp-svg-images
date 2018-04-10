@@ -4,7 +4,7 @@ Plugin Name: WP SVG images
 Plugin URI: http://kubiq.sk
 Description: Full SVG Media support in WordPress
 Author: KubiQ
-Version: 2.0
+Version: 2.1
 Author URI: http://kubiq.sk
 */
 
@@ -12,6 +12,17 @@ class WPSVG{
 	function __construct(){
 		add_action( 'admin_init', array( $this, 'add_svg_support' ) );
 		add_filter( 'wp_check_filetype_and_ext', array( $this, 'wp_check_filetype_and_ext' ), 100, 4 );
+		add_filter( 'wp_generate_attachment_metadata', array( $this, 'wp_generate_attachment_metadata' ), 10, 2 );
+	}
+
+	function wp_generate_attachment_metadata( $metadata, $attachment_id ){
+		if( get_post_mime_type( $attachment_id ) == 'image/svg+xml' ){
+			$svg_path = get_attached_file( $attachment_id );
+			$dimensions = $this->svg_dimensions( $svg_path );
+			$metadata['width'] = $dimensions->width;
+			$metadata['height'] = $dimensions->height;
+		}
+		return $metadata;
 	}
 
 	function wp_check_filetype_and_ext( $filetype_ext_data, $file, $filename, $mimes ){
@@ -99,8 +110,16 @@ class WPSVG{
 			$height = '0';
 		}else{
 			$attributes = $svg->attributes();
-			$width = (string) $attributes->width;
-			$height = (string) $attributes->height;
+			if( isset( $attributes->width, $attributes->height ) ){
+				$width = (string) $attributes->width;
+				$height = (string) $attributes->height;
+			}elseif( isset( $attributes->viewBox ) ){
+				$sizes = explode( " ", $attributes->viewBox );
+				if( isset( $sizes[2], $sizes[3] ) ){
+					$width = $sizes[2];
+					$height = $sizes[3];
+				}
+			}
 		}
 		return (object)array( 'width' => $width, 'height' => $height );
 	}
