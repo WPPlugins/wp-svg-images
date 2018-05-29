@@ -1,10 +1,10 @@
 === WP SVG images ===
 Contributors: kubiq
-Donate link: http://kubiq.sk
+Donate link: https://kubiq.sk
 Tags: svg support, svg upload, svg thumbnail
 Requires at least: 3.0.1
-Tested up to: 4.9.5
-Stable tag: 2.1
+Tested up to: 4.9.6
+Stable tag: 2.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,12 @@ Add SVG support to your WordPress web. You can upload SVG files, you can see the
 2. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+= 2.3 =
+* fixed svg icon size in plugins listing
+
+= 2.2 =
+* convert svg width and height to float number [PX]
 
 = 2.1 =
 * added svg width and height metadata

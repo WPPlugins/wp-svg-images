@@ -1,11 +1,11 @@
 <?php
 /*
 Plugin Name: WP SVG images
-Plugin URI: http://kubiq.sk
+Plugin URI: https://kubiq.sk
 Description: Full SVG Media support in WordPress
 Author: KubiQ
-Version: 2.1
-Author URI: http://kubiq.sk
+Version: 2.3
+Author URI: https://kubiq.sk
 */
 
 class WPSVG{
@@ -75,7 +75,7 @@ class WPSVG{
 	}
 	
 	public function svg_css_fix(){
-		echo '<style>img[src$=".svg"],img[src$=".svgz"]{width:90%;height:auto;}</style>';
+		echo '<style>img[src$=".svg"]:not(.plugin-icon),img[src$=".svgz"]:not(.plugin-icon){width:90%;height:auto;}</style>';
 	}
 
 	public function add_svg_mime( $mimes = array() ){
@@ -105,19 +105,18 @@ class WPSVG{
 
 	function svg_dimensions( $svg ){
 		$svg = simplexml_load_file( $svg );
-		if( $svg === false ){
-			$width = '0';
-			$height = '0';
-		}else{
+		$width = 0;
+		$height = 0;
+		if( $svg ){
 			$attributes = $svg->attributes();
 			if( isset( $attributes->width, $attributes->height ) ){
-				$width = (string) $attributes->width;
-				$height = (string) $attributes->height;
+				$width = floatval( $attributes->width );
+				$height = floatval( $attributes->height );
 			}elseif( isset( $attributes->viewBox ) ){
 				$sizes = explode( " ", $attributes->viewBox );
 				if( isset( $sizes[2], $sizes[3] ) ){
-					$width = $sizes[2];
-					$height = $sizes[3];
+					$width = floatval( $sizes[2] );
+					$height = floatval( $sizes[3] );
 				}
 			}
 		}
