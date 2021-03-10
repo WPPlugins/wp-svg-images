@@ -4,7 +4,7 @@ Plugin Name: WP SVG images
 Plugin URI: https://kubiq.sk
 Description: Full SVG Media support in WordPress
 Author: KubiQ
-Version: 3.2
+Version: 3.3
 Author URI: https://kubiq.sk
 */
 
@@ -19,7 +19,7 @@ class WPSVG{
 	}
 
 	function fl_module_upload_regex( $regex, $type, $ext, $file ){
-		if( $ext == "svg" || $ext == "svgz" ){
+		if( $ext == 'svg' || $ext == 'svgz' ){
 			$regex['photo'] = str_replace( '|png|', '|png|svgz?|', $regex['photo'] );
 		}
 		return $regex;
@@ -120,7 +120,7 @@ class WPSVG{
 				$width = floatval( $attributes->width );
 				$height = floatval( $attributes->height );
 			}elseif( isset( $attributes->viewBox ) ){
-				$sizes = explode( " ", $attributes->viewBox );
+				$sizes = explode( ' ', $attributes->viewBox );
 				if( isset( $sizes[2], $sizes[3] ) ){
 					$width = floatval( $sizes[2] );
 					$height = floatval( $sizes[3] );

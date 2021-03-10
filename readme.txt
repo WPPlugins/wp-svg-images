@@ -3,8 +3,8 @@ Contributors: kubiq
 Donate link: https://www.paypal.me/jakubnovaksl
 Tags: svg support, svg upload, svg thumbnail
 Requires at least: 3.0.1
-Tested up to: 5.4
-Stable tag: 3.2
+Tested up to: 5.7
+Stable tag: 3.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,9 @@ Add SVG support to your WordPress web. You can upload SVG files, you can see the
 2. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+= 3.3 =
+* tested on WordPress 5.7
 
 = 3.2 =
 * tested on WordPress 5.4
