@@ -3,9 +3,9 @@
 	Plugin Name: WP SVG images
 	Plugin URI: https://kubiq.sk
 	Description: Full SVG Media support in WordPress
-	Version: 3.6
-	Author: KubiQ
-	Author URI: https://kubiq.sk/about
+	Version: 3.7
+	Author: ShortPixel
+	Author URI: https://shortpixel.com/
 */
 
 class WPSVG{
